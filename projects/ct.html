@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="將三維 CT 的發炎闌尾分割結果整合到 GUI，讓使用者能逐張檢視切片與模型輸出。">
+  <title>三維 CT 發炎闌尾分割｜許育禎</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="project.css">
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="shell header-inner">
+      <a class="wordmark" href="../index.html">許育禎<span>Portfolio</span></a>
+      <nav aria-label="主要導覽"><a href="../index.html#work">回到作品</a></nav>
+    </div>
+  </header>
+  <main class="shell detail-page">
+    <article>
+      <header class="result-hero media-hero">
+        <div class="result-intro">
+          <p class="eyebrow">大學專題 · 醫學影像</p>
+          <h1>三維 CT 發炎闌尾分割</h1>
+          <ul class="project-tags" aria-label="專案技術">
+            <li lang="en">CT Imaging</li>
+            <li lang="en">Segmentation</li>
+            <li lang="en">GUI</li>
+            <li lang="en">Python</li>
+          </ul>
+          <div class="project-summary">
+            <p class="project-summary-label">一句話摘要</p>
+            <p>將三維 CT 的發炎闌尾分割結果整合到 GUI，讓使用者能逐張檢視切片與模型輸出。</p>
+          </div>
+        </div>
+        <figure class="demo-player demo-player-compact">
+          <figcaption><strong>Demo Preview</strong><span>CT 切片與分割疊圖 · 介面示意</span></figcaption>
+          <img src="../media/ct.webp" width="880" height="460" fetchpriority="high" alt="並排示意 CT 切片和分割結果疊圖，呈現介面的主要用途。">
+          <a class="project-link" href="#demo">看 Demo 區</a>
+          </figure>
+      </header>
+
+      <section class="study-section" aria-labelledby="overview">
+        <h2 id="overview" lang="en">Overview</h2>
+        <div>
+          <dl class="project-meta">
+            <div><dt>開發期間</dt><dd>2023.11 – 2024.06</dd></div>
+            <div><dt>我的分工</dt><dd>與組員共同設計 CT 瀏覽與分割結果視覺化介面。</dd></div>
+          </dl>
+          <p>大學專題以發炎闌尾的三維 CT 影像分割為題，由團隊完成模型訓練、預測結果整合和展示介面。</p>
+        </div>
+      </section>
+
+      <section class="study-section" aria-labelledby="problem">
+        <h2 id="problem" lang="en">Problem</h2>
+        <div><p>人工查看三維 CT 需要逐張確認切片。模型輸出若只有分割遮罩，也不容易對到原始影像或比較不同預測結果。</p></div>
+      </section>
+
+      <section class="study-section" aria-labelledby="method">
+        <h2 id="method" lang="en">Method</h2>
+        <div class="method-list">
+          <div><h3>團隊模型流程</h3><p>團隊使用三維分割模型與集成方法取得預測遮罩。</p></div>
+          <div><h3>我的介面分工</h3><p>與組員一起設計切片瀏覽及分割疊圖，讓使用者可以依切片位置檢視模型輸出。</p></div>
+        </div>
+      </section>
+
+      <section class="study-section" aria-labelledby="deployment">
+        <h2 id="deployment" lang="en">Application Integration</h2>
+        <div><p>這個專題的整合目標是桌面影像分析介面。我與組員把 CT 切片和模型輸出接到 GUI，讓兩種結果可以在同一個操作流程中檢視。</p></div>
+      </section>
+
+      <section class="study-section" id="demo" aria-labelledby="demo-title">
+        <h2 id="demo-title" lang="en">Demo</h2>
+        <div class="method-list">
+          <p>並排示意 CT 切片和分割結果疊圖，呈現介面的主要用途。</p>
+          <figure class="demo-player">
+            <figcaption><span>CT 切片與分割疊圖 · 介面示意</span></figcaption>
+            <img src="../media/ct.webp" width="880" height="460" loading="lazy" decoding="async" alt="並排示意 CT 切片和分割結果疊圖，呈現介面的主要用途。">
+            </figure>
+        </div>
+      </section>
+
+      <section class="study-section" aria-labelledby="challenges">
+        <h2 id="challenges" lang="en">Engineering Challenges</h2>
+        <div><p>CT 影像與分割遮罩必須對到同一張切片。介面切換切片或比較不同預測時，都要維持影像與結果的對應關係。</p></div>
+      </section>
+
+      <section class="study-section" aria-labelledby="result">
+        <h2 id="result" lang="en">Result</h2>
+        <div><p>團隊在 AOCR 2024 AI Challenge 獲得第一名，綜合 F1 分數為 0.94779。</p></div>
+      </section>
+    </article>
+  </main>
+  <footer class="shell site-footer"><a href="../index.html#ct">返回作品集</a><a href="#top">回到頂部</a></footer>
+</body>
+</html>

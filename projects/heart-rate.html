@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="從手機的螢幕下光學指紋感測器取得影像，提取 PPG 訊號並估測心率。">
+  <title>螢幕下指紋心率量測｜許育禎</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="project.css">
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="shell header-inner">
+      <a class="wordmark" href="../index.html">許育禎<span>Portfolio</span></a>
+      <nav aria-label="主要導覽"><a href="../index.html#work">回到作品</a></nav>
+    </div>
+  </header>
+  <main class="shell detail-page">
+    <article>
+      <header class="result-hero media-hero">
+        <div class="result-intro">
+          <p class="eyebrow">產學合作 · 訊號處理</p>
+          <h1>螢幕下指紋心率量測</h1>
+          <ul class="project-tags" aria-label="專案技術">
+            <li lang="en">Android</li>
+            <li lang="en">PPG</li>
+            <li lang="en">FFT</li>
+            <li lang="en">Signal Processing</li>
+          </ul>
+          <div class="project-summary">
+            <p class="project-summary-label">一句話摘要</p>
+            <p>從手機的螢幕下光學指紋感測器取得影像，提取 PPG 訊號並估測心率。</p>
+          </div>
+        </div>
+        <figure class="demo-player demo-player-compact">
+          <figcaption><strong>Demo Preview</strong><span>指紋影像與 PPG · 流程示意</span></figcaption>
+          <img src="../media/heart-rate.webp" width="880" height="460" fetchpriority="high" alt="示意如何從指紋影像取得 PPG 波形，再將波形交給心率估測流程。">
+          <a class="project-link" href="#demo">看 Demo 區</a>
+          </figure>
+      </header>
+
+      <section class="study-section" aria-labelledby="overview">
+        <h2 id="overview" lang="en">Overview</h2>
+        <div>
+          <dl class="project-meta">
+            <div><dt>開發期間</dt><dd>2022.06 – 2022.11</dd></div>
+            <div><dt>我的分工</dt><dd>由學長主導，我協助 Android 整合、演算法調整與實機測試。</dd></div>
+          </dl>
+          <p>專案以 Samsung Galaxy A51 的螢幕下光學指紋感測器擷取連續影像，從亮度變化估測心率。</p>
+        </div>
+      </section>
+
+      <section class="study-section" aria-labelledby="problem">
+        <h2 id="problem" lang="en">Problem</h2>
+        <div><p>手指接觸位置與壓力會改變亮度，短時間的干擾也會讓估測結果跳動。要從手機影像取得可用心率，需要先提高訊號穩定性。</p></div>
+      </section>
+
+      <section class="study-section" aria-labelledby="method">
+        <h2 id="method" lang="en">Method</h2>
+        <div class="method-list">
+          <div><h3>從指紋影像取得 PPG</h3><p>從綠色通道提取時間訊號，配合區域加權減少手指接觸不均的影響。</p></div>
+          <div><h3>做頻率分析與數值修正</h3><p>由 FFT 找出與心率相關的頻率，再以修正與投票機制穩定輸出。</p></div>
+        </div>
+      </section>
+
+      <section class="study-section" aria-labelledby="deployment">
+        <h2 id="deployment" lang="en">Embedded Deployment</h2>
+        <div><p>我協助把估測演算法整合到 Android 手機，並在實機上測試量測流程。測試時依輸出狀況調整演算法，檢查心率讀值是否穩定。</p></div>
+      </section>
+
+      <section class="study-section" id="demo" aria-labelledby="demo-title">
+        <h2 id="demo-title" lang="en">Demo</h2>
+        <div class="method-list">
+          <p>示意如何從指紋影像取得 PPG 波形，再將波形交給心率估測流程。</p>
+          <figure class="demo-player">
+            <figcaption><span>指紋影像與 PPG · 流程示意</span></figcaption>
+            <img src="../media/heart-rate.webp" width="880" height="460" loading="lazy" decoding="async" alt="示意如何從指紋影像取得 PPG 波形，再將波形交給心率估測流程。">
+            </figure>
+        </div>
+      </section>
+
+      <section class="study-section" aria-labelledby="challenges">
+        <h2 id="challenges" lang="en">Engineering Challenges</h2>
+        <div><p>實機量測容易受手指覆蓋位置與接觸情況影響。調整時需要兼顧抑制短暫跳動和保留實際心率變化。</p></div>
+      </section>
+
+      <section class="study-section" aria-labelledby="result">
+        <h2 id="result" lang="en">Result</h2>
+        <div><p>團隊在六位受測者上的平均心率估測誤差為 2.85 bpm。</p></div>
+      </section>
+    </article>
+  </main>
+  <footer class="shell site-footer"><a href="../index.html#heart-rate">返回作品集</a><a href="#top">回到頂部</a></footer>
+</body>
+</html>

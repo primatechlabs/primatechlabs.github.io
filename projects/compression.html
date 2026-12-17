@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="許育禎碩士論文，使用單一可伸縮式模型支援多碼率與三種解碼複雜度。">
+  <title>深度視訊壓縮｜許育禎</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="project.css">
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="shell header-inner">
+      <a class="wordmark" href="../index.html">許育禎<span>Portfolio</span></a>
+      <nav aria-label="主要導覽"><a href="../index.html#work">回到作品</a></nav>
+    </div>
+  </header>
+
+  <main class="shell detail-page">
+    <article>
+      <header class="result-hero">
+        <div class="result-intro">
+          <p class="eyebrow">碩士論文 · 國立臺灣科技大學</p>
+          <h1>深度視訊壓縮</h1>
+          <ul class="project-tags" aria-label="專案技術">
+            <li lang="en">Deep Video Compression</li><li lang="en">PyTorch</li><li lang="en">Optical Flow</li><li lang="en">Slimmable Network</li>
+          </ul>
+          <div class="project-summary">
+            <p class="project-summary-label">一句話摘要</p>
+            <p>一組模型權重，同時支援多碼率與三種解碼運算複雜度。</p>
+          </div>
+          <div class="result-number"><strong>15.03M</strong><span>三種模式共用的模型儲存權重</span></div>
+          <a class="project-link" href="#demo">看 Demo 區</a>
+        </div>
+        <figure class="result-chart" aria-labelledby="chart-title">
+          <figcaption id="chart-title">三種模式的 P-frame 運算量</figcaption>
+          <p class="chart-unit">單位：兆次乘加運算（T MACs）</p>
+          <ul class="bar-chart">
+            <li><span>高</span><span class="bar-track" aria-hidden="true"><i style="--bar-width:84.725%"></i></span><strong>3.389T</strong></li>
+            <li><span>中</span><span class="bar-track" aria-hidden="true"><i style="--bar-width:50.95%"></i></span><strong>2.038T</strong></li>
+            <li><span>低</span><span class="bar-track" aria-hidden="true"><i style="--bar-width:41.575%"></i></span><strong>1.663T</strong></li>
+          </ul>
+          <p class="chart-note">論文表 5.6。三個模式使用相同的儲存權重，啟用的通道數不同。</p>
+        </figure>
+      </header>
+
+      <section class="study-section" aria-labelledby="overview">
+        <h2 id="overview" lang="en">Overview</h2>
+        <div>
+          <dl class="project-meta">
+            <div><dt>專案性質</dt><dd>碩士論文 · 深度視訊壓縮</dd></div>
+            <div><dt>研究期間</dt><dd>2025.08 – 2026.08</dd></div>
+          </dl>
+          <p>論文《基於單一可伸縮式模型之碼率與解碼複雜度可調深度視訊壓縮》研究如何讓同一套視訊模型適應不同的頻寬與解碼資源。</p>
+        </div>
+      </section>
+
+      <section class="study-section" aria-labelledby="problem">
+        <h2 id="problem" lang="en">Problem</h2>
+        <div><p>串流服務的可用頻寬與終端運算能力會變動。如果每一種解碼預算都需要單獨訓練、儲存模型，部署成本也會增加。我從已支援多碼率的深度視訊壓縮模型出發，在同一組權重中提供三種運算設定。</p></div>
+      </section>
+
+      <section class="study-section" aria-labelledby="method">
+        <h2 id="method" lang="en">Method</h2>
+        <div class="method-list">
+          <div>
+            <h3>降低多尺度運動補償的成本</h3>
+            <p>高解析度路徑以偏移多樣性處理複雜運動，中低解析度採用光流變形，再融合多尺度時間上下文。運動補償由 <strong>1.474T 降至 0.837T MACs</strong>，降幅 <strong>43.22%</strong>。</p>
+          </div>
+          <div>
+            <h3>提早注入碼率資訊</h3>
+            <p>將增益控制移入上下文編解碼器的特徵處理階段，讓碼率設定更早參與特徵轉換與融合。</p>
+          </div>
+          <div>
+            <h3>用解碼寬度控制複雜度</h3>
+            <p>用通道寬度調整重建相關模組的運算量，先訓練完整寬度，再聯合訓練三種寬度。每個模式的編碼端本地重建與解碼端使用相同的寬度設定。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="study-section" aria-labelledby="implementation">
+        <h2 id="implementation" lang="en">Model Implementation</h2>
+        <div><p>以 PyTorch 實作訓練與推論流程，透過解碼端的通道寬度選擇運算模式，並在各個設定下評估碼率、重建品質與 P-frame MACs。</p></div>
+      </section>
+
+      <section class="study-section" id="demo" aria-labelledby="demo-title">
+        <h2 id="demo-title" lang="en">Demo</h2>
+        <div class="method-list">
+          <p>同步播放左側原始畫面與右側重建畫面，示意如何對照同一段動態場景。</p>
+          <figure class="demo-player">
+            <figcaption><span>原始與重建畫面 · 示意影片</span></figcaption>
+            <video controls muted playsinline preload="none" poster="../media/compression.webp" aria-label="原始影格與重建影格對照示意" width="880" height="460">
+              <source src="../media/compression.mp4" type="video/mp4">
+              <a href="../media/compression.mp4">開啟示意影片</a>
+            </video>
+          </figure>
+        </div>
+      </section>
+
+      <section class="study-section" aria-labelledby="challenges">
+        <h2 id="challenges" lang="en">Engineering Challenges</h2>
+        <div><p>不同寬度共享權重時，需要同時維持各模式的重建品質和時間遞迴穩定性。編碼端用於後續預測的本地重建，也要與對應的解碼設定一致。</p></div>
+      </section>
+
+      <section class="study-section" aria-labelledby="evaluation">
+        <h2 id="evaluation" lang="en">Result</h2>
+        <div>
+          <p>在論文的 RGB PSNR 評估中，完整寬度模型相較 x265 veryslow，僅計 P-frame 時的平均 BD-Rate 降低 <strong>48.20%</strong>，計入 I-frame 時降低 <strong>39.43%</strong>。論文也記錄了共享權重與降低補償成本後，相對原始研究基準模型的部分率失真損失。</p>
+          <p class="source-note">資料來源為碩士論文《基於單一可伸縮式模型之碼率與解碼複雜度可調深度視訊壓縮》的摘要、表 5.2、表 5.3 與表 5.6。</p>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="shell site-footer"><a href="../index.html#compression">返回作品集</a><a href="fusion.html">下一個作品 · RGB／IR 即時影像融合</a></footer>
+</body>
+</html>

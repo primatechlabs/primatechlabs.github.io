@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="修改 μC/OS-II 核心，實作週期性與非週期性任務排程及共享資源管理。">
+  <title>μC/OS-II 即時排程與核心實作｜許育禎</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="project.css">
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="shell header-inner">
+      <a class="wordmark" href="../index.html">許育禎<span>Portfolio</span></a>
+      <nav aria-label="主要導覽"><a href="../index.html#work">回到作品</a></nav>
+    </div>
+  </header>
+  <main class="shell detail-page">
+    <article>
+      <header class="result-hero media-hero">
+        <div class="result-intro">
+          <p class="eyebrow">課程專案 · 即時系統</p>
+          <h1>μC/OS-II 即時排程與核心實作</h1>
+          <ul class="project-tags" aria-label="專案技術">
+            <li lang="en">C</li>
+            <li lang="en">RTOS</li>
+            <li lang="en">µC/OS-II</li>
+            <li lang="en">Scheduling</li>
+          </ul>
+          <div class="project-summary">
+            <p class="project-summary-label">一句話摘要</p>
+            <p>修改 μC/OS-II 核心，實作週期性與非週期性任務排程及共享資源管理。</p>
+          </div>
+        </div>
+        <figure class="demo-player demo-player-compact">
+          <figcaption><strong>Demo Preview</strong><span>任務執行與切換 · 時序示意</span></figcaption>
+          <img src="../media/rtos.webp" width="880" height="460" fetchpriority="high" alt="三條時間軸示意不同任務佔用處理器的時段。">
+          <a class="project-link" href="#demo">看 Demo 區</a>
+          </figure>
+      </header>
+
+      <section class="study-section" aria-labelledby="overview">
+        <h2 id="overview" lang="en">Overview</h2>
+        <div>
+          <dl class="project-meta">
+            <div><dt>實作期間</dt><dd>2025.02 – 2025.06</dd></div>
+            <div><dt>我的分工</dt><dd>修改核心程式，實作排程、任務切換追蹤與資源同步。</dd></div>
+          </dl>
+          <p>課程作業從 context switch 與任務控制區塊（TCB）開始，逐步實作排程政策和共享資源管理。</p>
+        </div>
+      </section>
+
+      <section class="study-section" aria-labelledby="problem">
+        <h2 id="problem" lang="en">Problem</h2>
+        <div><p>即時任務有週期、優先權與截止時間。當多個任務競爭同一項資源，排程還要處理搶占與優先權反轉。</p></div>
+      </section>
+
+      <section class="study-section" aria-labelledby="method">
+        <h2 id="method" lang="en">Method</h2>
+        <div class="method-list">
+          <div><h3>任務排程</h3><p>實作 RM、FIFO、EDF 與 CUS，觀察不同政策下的任務切換與 deadline miss。</p></div>
+          <div><h3>共享資源管理</h3><p>實作 NPCS 與 CPP，觀察不同資源同步機制如何影響任務阻塞與搶占。</p></div>
+        </div>
+      </section>
+
+      <section class="study-section" aria-labelledby="deployment">
+        <h2 id="deployment" lang="en">Embedded Deployment</h2>
+        <div><p>在 μC/OS-II 的課程實驗環境修改核心程式，以任務組合測試 TCB、任務狀態與 context switch，並查看輸出紀錄。</p></div>
+      </section>
+
+      <section class="study-section" id="demo" aria-labelledby="demo-title">
+        <h2 id="demo-title" lang="en">Demo</h2>
+        <div class="method-list">
+          <p>三條時間軸示意不同任務佔用處理器的時段。</p>
+          <figure class="demo-player">
+            <figcaption><span>任務執行與切換 · 時序示意</span></figcaption>
+            <img src="../media/rtos.webp" width="880" height="460" loading="lazy" decoding="async" alt="三條時間軸示意不同任務佔用處理器的時段。">
+            </figure>
+        </div>
+      </section>
+
+      <section class="study-section" aria-labelledby="challenges">
+        <h2 id="challenges" lang="en">Engineering Challenges</h2>
+        <div><p>改變任務優先順序時，需要一起檢查狀態轉換、資源持有情況與切換時機，才能判斷排程結果是否符合政策。</p></div>
+      </section>
+
+      <section class="study-section" aria-labelledby="result">
+        <h2 id="result" lang="en">Result</h2>
+        <div><p>完成課程要求的排程與資源同步實作，並透過切換紀錄和排程時序檢查任務執行行為。</p></div>
+      </section>
+    </article>
+  </main>
+  <footer class="shell site-footer"><a href="../index.html#rtos">返回作品集</a><a href="#top">回到頂部</a></footer>
+</body>
+</html>

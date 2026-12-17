@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="許育禎的 RGB／IR 影像融合產學專案，從 x86 對位驗證到 KL730 嵌入式部署。">
+  <title>RGB／IR 即時影像融合｜許育禎</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="project.css">
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="shell header-inner">
+      <a class="wordmark" href="../index.html">許育禎<span>Portfolio</span></a>
+      <nav aria-label="主要導覽"><a href="../index.html#work">回到作品</a></nav>
+    </div>
+  </header>
+
+  <main class="shell detail-page">
+    <article>
+      <header class="result-hero fusion-hero">
+        <div class="result-intro">
+          <p class="eyebrow">產學合作 · 嵌入式視覺</p>
+          <h1>多模態 RGB／IR 即時影像融合系統</h1>
+          <ul class="project-tags" aria-label="專案技術">
+            <li>Computer Vision</li>
+            <li>RGB／IR Fusion</li>
+            <li>Homography</li>
+            <li>ToF</li>
+            <li>KL730</li>
+            <li>C++</li>
+          </ul>
+          <div class="project-summary">
+            <p class="project-summary-label">一句話摘要</p>
+            <p>以 ToF 量測距離來選擇 Homography，讓 KL730 能對不同距離的物體即時對齊並融合可見光與熱影像。</p>
+          </div>
+          <dl class="result-facts">
+            <div><dt>輸入</dt><dd>RGB、熱影像、ToF 距離</dd></div>
+            <div><dt>平台</dt><dd>Kneron KL730</dd></div>
+            <div><dt>輸出</dt><dd>即時融合影像與物件辨識結果</dd></div>
+          </dl>
+        </div>
+        <figure class="demo-player demo-player-compact">
+          <figcaption><strong>Demo Preview</strong><span>融合效果 · 示意影片</span></figcaption>
+          <video controls muted playsinline preload="none" poster="../media/fusion.webp" aria-label="RGB、熱影像與融合結果示意影片" width="880" height="460">
+            <source src="../media/fusion.mp4" type="video/mp4">
+            <a href="../media/fusion.mp4">開啟示意影片</a>
+          </video>
+          <a class="project-link" href="#demo">看完整 Demo 區</a>
+        </figure>
+      </header>
+
+      <section class="study-section" aria-labelledby="overview">
+        <h2 id="overview" lang="en">Overview</h2>
+        <div>
+          <dl class="project-meta">
+            <div><dt>合作單位</dt><dd>國立臺灣科技大學 × 全科科技</dd></div>
+            <div><dt>專案性質</dt><dd lang="en">Industry Collaboration / Embedded AI</dd></div>
+            <div><dt>開發期間</dt><dd>2025.01 – 2026.01</dd></div>
+            <div><dt>研究狀態</dt><dd>影像對位與融合相關論文已投稿至 <cite lang="en">IEEE Transactions on Consumer Electronics</cite>。</dd></div>
+          </dl>
+          <p>本系統是「多功能熱影像重疊智慧傳輸模組」的產學開發成果之一。團隊在 KL730 上整合可見光相機、熱像相機與 ToF 感測器，讓使用者能即時查看疊合畫面，並使用物件辨識功能。</p>
+        </div>
+      </section>
+
+      <section class="study-section" aria-labelledby="problem">
+        <h2 id="problem" lang="en">Problem</h2>
+        <div>
+          <p>RGB 相機與熱像相機從不同位置拍攝，視角與影像尺度也有差異。在某個距離標定的 Homography，可以讓該距離附近的物體對齊。換成更近或更遠的物體時，視差改變，原本對齊的物體輪廓就可能重新錯開。</p>
+        </div>
+      </section>
+
+      <section class="study-section" aria-labelledby="alignment">
+        <h2 id="alignment" lang="en">Method</h2>
+        <div>
+          <p>校正階段先為多個距離建立轉換矩陣。系統運作時，才用 ToF 的讀值選矩陣並做影像轉換。</p>
+          <ol class="system-flow">
+            <li><strong>標定對應點</strong><span>在多個距離拍攝成對的 RGB 與熱影像，找出兩張影像中對應的位置。</span></li>
+            <li><strong>建立距離索引</strong><span>估算各距離的 Homography，建立距離與轉換矩陣的對照。</span></li>
+            <li><strong>即時對位</strong><span>用 ToF 量測前景距離，選用對應矩陣，把熱影像映射到 RGB 畫面。</span></li>
+            <li><strong>融合與顯示</strong><span>融合對齊後的影像，輸出給即時顯示與物件辨識流程。</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="study-section" aria-labelledby="role">
+        <h2 id="role" lang="en">Embedded Deployment</h2>
+        <div class="method-list">
+          <div><h3>x86 開發與驗證</h3><p>我比較不同的跨模態對位方案，先在 x86 平台驗證以 ToF 距離選擇 Homography 的對位流程。</p></div>
+          <div><h3>KL730 ARM 移植</h3><p>我將驗證後的影像流程移植到 KL730 的 ARM 環境，串接硬體 API，接上相機影像和 ToF 距離資訊。</p></div>
+          <div><h3>即時影像資料流</h3><p>我負責影像 ring buffer、多執行緒與記憶體管理，讓擷取、對位與融合接上裝置的即時影像管線。</p></div>
+        </div>
+      </section>
+
+      <section class="study-section" id="demo" aria-labelledby="demo-title">
+        <h2 id="demo-title" lang="en">Demo</h2>
+        <div class="method-list">
+          <p>由左至右比較同一場景的 RGB、熱影像與融合畫面，觀察移動物體在疊合前後的位置。</p>
+          <figure class="demo-player">
+            <figcaption><span>RGB、熱影像與融合結果 · 示意影片</span></figcaption>
+            <video controls muted playsinline preload="none" poster="../media/fusion.webp" aria-label="RGB、熱影像與融合結果示意影片" width="880" height="460">
+              <source src="../media/fusion.mp4" type="video/mp4">
+              <a href="../media/fusion.mp4">開啟示意影片</a>
+            </video>
+          </figure>
+        </div>
+      </section>
+
+      <section class="study-section" aria-labelledby="challenges">
+        <h2 id="challenges" lang="en">Engineering Challenges</h2>
+        <div class="method-list">
+          <div><h3>同時處理不同視角與拍攝距離</h3><p>兩種相機的成像尺度與位置不同。測試時需要比較多個距離，因為在單一距離看起來對齊的轉換，換到另一個距離就可能產生偏移。</p></div>
+          <div><h3>移植後仍要能接上即時流程</h3><p>x86 上驗證過的影像處理流程，移到嵌入式裝置後還要配合硬體 API、記憶體與執行緒。擷取與處理同時運作時，影像緩衝區的讀寫時機也要一起考量。</p></div>
+        </div>
+      </section>
+
+      <section class="study-section" aria-labelledby="outcome">
+        <h2 id="outcome" lang="en">Result</h2>
+        <div><p>團隊完成 KL730 上的即時融合原型，能依量測距離對位並疊合多模態影像，也整合了物件辨識與操作介面。</p></div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="shell site-footer"><a href="../index.html#fusion">返回作品集</a><a href="compression.html">上一個作品 · 深度視訊壓縮</a></footer>
+</body>
+</html>
