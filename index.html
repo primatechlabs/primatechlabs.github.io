@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="許育禎的作品集，收錄深度視訊壓縮、RGB／IR 即時影像融合、電腦視覺與嵌入式系統實作。">
+  <meta name="theme-color" content="#f7f7f2">
+  <title>許育禎｜影像演算法與系統整合</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="previews.js" defer></script>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="shell header-inner">
+      <a class="wordmark" href="#top">許育禎<span>Portfolio</span></a>
+      <nav aria-label="主要導覽">
+        <a href="#work">作品</a>
+        <a href="#about">關於我</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="intro" aria-labelledby="intro-title">
+      <p class="eyebrow">影像演算法 · 嵌入式系統</p>
+      <h1 id="intro-title">許育禎</h1>
+      <p class="intro-copy">我在國立臺灣科技大學研究深度視訊壓縮，也參與影像演算法、邊緣裝置部署與即時系統開發。</p>
+      <a class="primary-link" href="#work">瀏覽作品</a>
+    </section>
+
+    <section id="work" aria-labelledby="work-title">
+      <h2 class="section-title" id="work-title">精選作品 <span lang="en">Selected work</span></h2>
+
+      <article class="project featured" id="compression">
+        <figure class="project-figure motion" data-preview>
+          <img src="media/compression.webp" width="880" height="460" fetchpriority="high" alt="視訊壓縮原始與重建影格的對照示意">
+          <video data-src="media/compression.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+          <button class="motion-toggle" type="button" aria-label="暫停視訊壓縮預覽" data-project="視訊壓縮" hidden>暫停</button>
+          <figcaption>原始與重建影格 · 示意動畫</figcaption>
+        </figure>
+        <div class="project-copy">
+          <p class="eyebrow">碩士論文 · 深度學習</p>
+          <h3>深度視訊壓縮</h3>
+          <p>以單一可伸縮式模型支援多碼率，並提供高、中、低三種解碼運算複雜度。</p>
+          <p class="metric"><strong>−43.22%</strong><span>運動補償 MACs</span></p>
+          <details>
+            <summary>查看作品</summary>
+            <div class="details-copy">
+              <p>論文《基於單一可伸縮式模型之碼率與解碼複雜度可調深度視訊壓縮》改良多尺度運動補償，將碼率資訊更早注入特徵轉換，並採用可伸縮式解碼架構。</p>
+              <p>三種模式共用 15.03M 儲存權重，P-frame MACs 分別為 3.389T、2.038T 與 1.663T。</p>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <article class="project featured" id="fusion">
+        <figure class="project-figure motion" data-preview>
+          <img src="media/fusion.webp" width="880" height="460" loading="lazy" decoding="async" alt="RGB、紅外線熱影像與融合畫面的三欄示意">
+          <video data-src="media/fusion.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+          <button class="motion-toggle" type="button" aria-label="暫停影像融合預覽" data-project="影像融合" hidden>暫停</button>
+          <figcaption>RGB、熱影像與融合 · 示意動畫</figcaption>
+        </figure>
+        <div class="project-copy">
+          <p class="eyebrow">產學合作 · 邊緣運算</p>
+          <h3>RGB／IR 即時影像融合</h3>
+          <p>整合可見光、熱影像與 ToF 距離資訊，在 KL730 上完成即時對位與融合。</p>
+          <details>
+            <summary>查看作品</summary>
+            <div class="details-copy">
+              <p>我負責對位演算法的比較與設計，在 x86 驗證後移植到 KL730 ARM 平台，並處理影像 ring buffer、執行緒、記憶體管理與 API 串接。</p>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <article class="project" id="facade">
+        <figure class="project-figure">
+          <img src="media/facade.webp" width="880" height="460" loading="lazy" decoding="async" alt="建築外觀、語意分割遮罩與生成外觀的流程示意">
+          <figcaption>外觀解析至生成 · 流程示意</figcaption>
+        </figure>
+        <div class="project-copy">
+          <p class="eyebrow">產學合作 · 電腦視覺</p>
+          <h3>建築物外觀解析與生成</h3>
+          <p>第一期負責半自動標註工具及資料後處理。第二期主導外觀生成、完成整套實作並指導兩位專題生。</p>
+          <details>
+            <summary>查看作品</summary>
+            <div class="details-copy">
+              <p>第一期辨識背景、牆面、窗戶及門，團隊模型的 mIoU 為 86.54%。第二期以 Stable Diffusion 與 ControlNet，根據建築結構條件生成外觀素材，並探索邊緣生成與相似結構檢索。</p>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <article class="project" id="heart-rate">
+        <figure class="project-figure">
+          <img src="media/heart-rate.webp" width="880" height="460" loading="lazy" decoding="async" alt="螢幕下指紋影像、PPG 波形與心率估測的示意">
+          <figcaption>指紋影像與 PPG 訊號 · 流程示意</figcaption>
+        </figure>
+        <div class="project-copy">
+          <p class="eyebrow">產學合作 · 訊號處理</p>
+          <h3>螢幕下指紋心率量測</h3>
+          <p>協助將演算法整合到 Android 手機，並依實機測試結果調整演算法。</p>
+          <details>
+            <summary>查看作品</summary>
+            <div class="details-copy">
+              <p>這項合作由學長主導。團隊從 A51 的指紋影像提取 PPG 訊號，再進行頻率分析與心率估測。六位受測者的平均心率誤差為 2.85 bpm。</p>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <article class="project" id="ct">
+        <figure class="project-figure">
+          <img src="media/ct.webp" width="880" height="460" loading="lazy" decoding="async" alt="三維 CT 切片瀏覽與分割區域顯示的介面示意">
+          <figcaption>CT 切片瀏覽與分割呈現 · 介面示意</figcaption>
+        </figure>
+        <div class="project-copy">
+          <p class="eyebrow">大學專題 · 醫學影像</p>
+          <h3>三維 CT 發炎闌尾分割</h3>
+          <p>與組員共同設計 GUI，讓使用者瀏覽 CT 切片、檢視模型預測的分割結果。</p>
+          <details>
+            <summary>查看作品</summary>
+            <div class="details-copy">
+              <p>團隊以三維 CT 影像分割發炎闌尾，在 AOCR AI Challenge 獲得第一名，綜合 F1 分數為 0.94779。</p>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <article class="project" id="rtos">
+        <figure class="project-figure">
+          <img src="media/rtos.webp" width="880" height="460" loading="lazy" decoding="async" alt="三個任務在時間軸沿序執行的排程示意">
+          <figcaption>任務切換與排程 · 時序示意</figcaption>
+        </figure>
+        <div class="project-copy">
+          <p class="eyebrow">課程專案 · 即時系統</p>
+          <h3>μC/OS-II 即時排程與核心實作</h3>
+          <p>修改核心原始碼，實作任務排程與共享資源同步。</p>
+          <details>
+            <summary>查看作品</summary>
+            <div class="details-copy">
+              <p>透過作業追蹤 context switch 和任務控制區塊（TCB），並實作 RM、FIFO、EDF、CUS 排程與 NPCS、CPP 資源同步機制。</p>
+            </div>
+          </details>
+        </div>
+      </article>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <h2 class="section-title" id="about-title">關於我</h2>
+      <div>
+        <p>國立臺灣科技大學碩士、元智大學學士。實作經歷涵蓋視訊模型最佳化、電腦視覺與嵌入式系統整合。</p>
+        <ul class="skills" aria-label="技術能力">
+          <li>Python／PyTorch</li><li>C／C++</li><li>電腦視覺</li><li>KL730／ARM</li><li>μC/OS-II</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell site-footer"><span>許育禎</span><a href="#top">回到頂部</a></footer>
+</body>
+</html>
