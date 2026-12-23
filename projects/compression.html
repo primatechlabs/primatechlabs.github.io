@@ -7,6 +7,8 @@
   <title>深度視訊壓縮｜許育禎</title>
   <link rel="stylesheet" href="../styles.css">
   <link rel="stylesheet" href="project.css">
+  <link rel="stylesheet" href="comparison.css">
+  <script src="comparison.js" defer></script>
 </head>
 <body>
   <header class="site-header" id="top">
@@ -22,25 +24,50 @@
         <div class="result-intro">
           <p class="eyebrow">碩士論文 · 國立臺灣科技大學</p>
           <h1>深度視訊壓縮</h1>
+
           <ul class="project-tags" aria-label="專案技術">
-            <li lang="en">Deep Video Compression</li><li lang="en">PyTorch</li><li lang="en">Optical Flow</li><li lang="en">Slimmable Network</li>
+            <li lang="en">Slimmable Network</li>
+            <li lang="en">Variable Bitrate</li>
+            <li lang="en">PyTorch</li>
           </ul>
+
           <div class="project-summary">
-            <p class="project-summary-label">一句話摘要</p>
-            <p>一組模型權重，同時支援多碼率與三種解碼運算複雜度。</p>
+            <p style="font-size: clamp(24px, 3vw, 40px); font-weight: 750; line-height: 1.3; color: var(--accent);">單一模型</p>
+            <p style="font-size: clamp(24px, 3vw, 40px); font-weight: 750; line-height: 1.3; color: var(--accent);">三種解碼運算模式</p>
           </div>
-          <div class="result-number"><strong>15.03M</strong><span>三種模式共用的模型儲存權重</span></div>
-          <a class="project-link" href="#demo">看 Demo 區</a>
+
+          <a class="project-link" href="#demo" style="margin-top: 1.25rem;">查看 Demo</a>
         </div>
+
         <figure class="result-chart" aria-labelledby="chart-title">
           <figcaption id="chart-title">三種模式的 P-frame 運算量</figcaption>
-          <p class="chart-unit">單位：兆次乘加運算（T MACs）</p>
+          <p class="chart-unit">單位為兆次乘加運算（T MACs）</p>
+
           <ul class="bar-chart">
-            <li><span>高</span><span class="bar-track" aria-hidden="true"><i style="--bar-width:84.725%"></i></span><strong>3.389T</strong></li>
-            <li><span>中</span><span class="bar-track" aria-hidden="true"><i style="--bar-width:50.95%"></i></span><strong>2.038T</strong></li>
-            <li><span>低</span><span class="bar-track" aria-hidden="true"><i style="--bar-width:41.575%"></i></span><strong>1.663T</strong></li>
+            <li>
+              <span>高</span>
+              <span class="bar-track" aria-hidden="true">
+                <i style="--bar-width:84.725%"></i>
+              </span>
+              <strong>3.389</strong>
+            </li>
+            <li>
+              <span>中</span>
+              <span class="bar-track" aria-hidden="true">
+                <i style="--bar-width:50.95%"></i>
+              </span>
+              <strong>2.038</strong>
+            </li>
+            <li>
+              <span>低</span>
+              <span class="bar-track" aria-hidden="true">
+                <i style="--bar-width:41.575%"></i>
+              </span>
+              <strong>1.663</strong>
+            </li>
           </ul>
-          <p class="chart-note">論文表 5.6。三個模式使用相同的儲存權重，啟用的通道數不同。</p>
+
+          <p class="chart-note">三種模式啟用的解碼通道數不同，因此運算量也不同。</p>
         </figure>
       </header>
 
@@ -50,6 +77,7 @@
           <dl class="project-meta">
             <div><dt>專案性質</dt><dd>碩士論文 · 深度視訊壓縮</dd></div>
             <div><dt>研究期間</dt><dd>2025.08 – 2026.08</dd></div>
+            <div><dt>投稿狀態</dt><dd><cite lang="en">IEEE Transactions on Multimedia (TMM)</cite> 投稿中</dd></div>
           </dl>
           <p>論文《基於單一可伸縮式模型之碼率與解碼複雜度可調深度視訊壓縮》研究如何讓同一套視訊模型適應不同的頻寬與解碼資源。</p>
         </div>
@@ -57,7 +85,8 @@
 
       <section class="study-section" aria-labelledby="problem">
         <h2 id="problem" lang="en">Problem</h2>
-        <div><p>串流服務的可用頻寬與終端運算能力會變動。如果每一種解碼預算都需要單獨訓練、儲存模型，部署成本也會增加。我從已支援多碼率的深度視訊壓縮模型出發，在同一組權重中提供三種運算設定。</p></div>
+        <!-- <div><p>串流服務的可用頻寬與終端運算能力會變動。如果每一種解碼預算都需要單獨訓練、儲存模型，部署成本也會增加。我從已支援多碼率的深度視訊壓縮模型出發，在同一組權重中提供三種運算設定。</p></div> -->
+        <div><p>視訊串流同時受網路頻寬與裝置算力限制：頻寬決定能傳多少資料，算力則決定裝置能負擔多少解碼運算。既有的深度視訊壓縮模型可以降低碼率來減少傳輸資料，但解碼器仍要做差不多的運算。因此，本研究從已支援多碼率的深度視訊壓縮模型出發探討如何用同一組模型權重支援多種碼率，並讓裝置依算力選擇高、中、低三種解碼模式。</p></div>
       </section>
 
       <section class="study-section" aria-labelledby="method">
@@ -69,37 +98,150 @@
           </div>
           <div>
             <h3>提早注入碼率資訊</h3>
-            <p>將增益控制移入上下文編解碼器的特徵處理階段，讓碼率設定更早參與特徵轉換與融合。</p>
+            <p>將增益控制移入上下文編解碼器的特徵處理階段，讓碼率設定更早參與特徵轉換與融合來改善率失真表現。</p>
           </div>
           <div>
-            <h3>用解碼寬度控制複雜度</h3>
-            <p>用通道寬度調整重建相關模組的運算量，先訓練完整寬度，再聯合訓練三種寬度。每個模式的編碼端本地重建與解碼端使用相同的寬度設定。</p>
+            <h3>讓同一個解碼器支援三種運算量</h3>
+            <p>用通道寬度調整重建相關模組的運算量，先訓練完整寬度，再聯合訓練三種寬度，讓高、中、低三種模式共用一組權重。</p>
           </div>
         </div>
       </section>
 
-      <section class="study-section" aria-labelledby="implementation">
-        <h2 id="implementation" lang="en">Model Implementation</h2>
-        <div><p>以 PyTorch 實作訓練與推論流程，透過解碼端的通道寬度選擇運算模式，並在各個設定下評估碼率、重建品質與 P-frame MACs。</p></div>
-      </section>
-
-      <section class="study-section" id="demo" aria-labelledby="demo-title">
-        <h2 id="demo-title" lang="en">Demo</h2>
-        <div class="method-list">
-          <p>同步播放左側原始畫面與右側重建畫面，示意如何對照同一段動態場景。</p>
-          <figure class="demo-player">
-            <figcaption><span>原始與重建畫面 · 示意影片</span></figcaption>
-            <video controls muted playsinline preload="none" poster="../media/compression.webp" aria-label="原始影格與重建影格對照示意" width="880" height="460">
-              <source src="../media/compression.mp4" type="video/mp4">
-              <a href="../media/compression.mp4">開啟示意影片</a>
-            </video>
-          </figure>
+      <section class="study-section comparison quad" id="demo" aria-labelledby="demo-title">
+        <div class="summary-panel">
+          <p class="eyebrow">A · 四宮格比較</p>
+          <h2 id="demo-title" lang="en">Video Quality Comparison Demo</h2>
+          <p>一組 <strong>15.03M</strong> 模型權重，同時支援多碼率與三種解碼運算複雜度。</p>
+          <h3>P-frame 運算量</h3>
+          <dl class="costs">
+            <div><dt>High</dt><dd>3.389T MACs</dd></div>
+            <div><dt>Medium</dt><dd>2.038T MACs</dd></div>
+            <div><dt>Low</dt><dd>1.663T MACs</dd></div>
+          </dl>
+          <p class="hint">相較 High，Medium 減少 39.9%，Low 減少 50.9%。</p>
+          <a class="project-link" href="#pair">查看 B 版左右比較 ↓</a>
+          <div><a class="project-link" href="#full-grid">查看 C 版全寬四宮格 ↓</a></div>
+        </div>
+        <div class="player-panel">
+          <div class="scenes" role="group" aria-label="測試場景">
+            <button aria-pressed="true">BasketballDrive</button>
+            <button aria-pressed="false">BQMall</button>
+            <button aria-pressed="false">Johnny</button>
+            <button aria-pressed="false">YachtRide</button>
+          </div>
+          <div class="views">
+            <figure>
+              <figcaption><strong>Original</strong> <span>原始畫面</span></figcaption>
+              <div><video muted playsinline preload="metadata" aria-label="Original"></video></div>
+            </figure>
+            <figure>
+              <figcaption><strong>High</strong> <span>3.389T MACs</span></figcaption>
+              <div><video muted playsinline preload="metadata" aria-label="High"></video></div>
+            </figure>
+            <figure>
+              <figcaption><strong>Medium</strong> <span>2.038T MACs · −39.9%</span></figcaption>
+              <div><video muted playsinline preload="metadata" aria-label="Medium"></video></div>
+            </figure>
+            <figure>
+              <figcaption><strong>Low</strong> <span>1.663T MACs · −50.9%</span></figcaption>
+              <div><video muted playsinline preload="metadata" aria-label="Low"></video></div>
+            </figure>
+          </div>
+          <div class="transport">
+            <button class="play" disabled>播放</button>
+            <input type="range" min="0" max="59" value="0" aria-label="影格進度" disabled>
+            <output>01 / 60</output>
+            <label><input type="checkbox" checked> 循環</label>
+            <button class="zoom" aria-pressed="false">放大 3×</button>
+          </div>
+          <p role="status"></p>
+          <p class="hint">點選任一畫面，同步放大四格的相同位置。網頁版經 H.264 轉碼，細節可能與研究原檔略有差異。</p>
+          <noscript>請啟用 JavaScript 以播放比較影片。</noscript>
         </div>
       </section>
 
-      <section class="study-section" aria-labelledby="challenges">
-        <h2 id="challenges" lang="en">Engineering Challenges</h2>
-        <div><p>不同寬度共享權重時，需要同時維持各模式的重建品質和時間遞迴穩定性。編碼端用於後續預測的本地重建，也要與對應的解碼設定一致。</p></div>
+      <section class="study-section comparison" id="pair" aria-labelledby="pair-title">
+        <div>
+          <p class="eyebrow">B · 左右比較</p>
+          <h2 id="pair-title" lang="en">Original vs. Reconstruction</h2>
+          <p>左側固定顯示原始影片。切換右側解碼模式，在同一影格比較動作邊緣與紋理細節。</p>
+        </div>
+        <div class="scenes" role="group" aria-label="測試場景">
+          <button aria-pressed="true">BasketballDrive</button>
+          <button aria-pressed="false">BQMall</button>
+          <button aria-pressed="false">Johnny</button>
+          <button aria-pressed="false">YachtRide</button>
+        </div>
+        <div class="views">
+          <figure>
+            <figcaption><strong>Original</strong> <span>原始畫面</span></figcaption>
+            <div><video muted playsinline preload="metadata" aria-label="Original"></video></div>
+          </figure>
+          <figure>
+            <figcaption><select aria-label="右側解碼模式"><option>High</option><option>Medium</option><option>Low</option></select> <span>3.389T MACs</span></figcaption>
+            <div><video muted playsinline preload="metadata" aria-label="High"></video></div>
+          </figure>
+        </div>
+        <div class="transport">
+          <button class="play" disabled>播放</button>
+          <input type="range" min="0" max="59" value="0" aria-label="影格進度" disabled>
+          <output>01 / 60</output>
+          <label><input type="checkbox" checked> 循環</label>
+          <button class="zoom" aria-pressed="false">放大 3×</button>
+        </div>
+        <p role="status"></p>
+        <p class="hint">點選任一畫面，同步放大左右畫面的相同位置。網頁版經 H.264 轉碼，細節可能與研究原檔略有差異。</p>
+        <noscript>請啟用 JavaScript 以播放比較影片。</noscript>
+        <div>
+          <a class="project-link" href="#demo">返回 A 版 ↑</a>　<a class="project-link" href="#full-grid">查看 C 版全寬四宮格 ↓</a>
+        </div>
+      </section>
+
+      <section class="study-section comparison" id="full-grid" aria-labelledby="full-grid-title">
+        <div>
+          <p class="eyebrow">C · 全寬四宮格比較</p>
+          <h2 id="full-grid-title" lang="en">Video Quality Comparison Demo</h2>
+          <p>三種解碼模式共用一組 <strong>15.03M</strong> 模型權重，同時支援多碼率。各格標示 P-frame 運算量及相較 High 的降幅。</p>
+        </div>
+        <div class="player-panel">
+          <div class="scenes" role="group" aria-label="測試場景">
+            <button aria-pressed="true">BasketballDrive</button>
+            <button aria-pressed="false">BQMall</button>
+            <button aria-pressed="false">Johnny</button>
+            <button aria-pressed="false">YachtRide</button>
+          </div>
+          <div class="views">
+            <figure>
+              <figcaption><strong>Original</strong> <span>原始畫面</span></figcaption>
+              <div><video muted playsinline preload="metadata" aria-label="Original"></video></div>
+            </figure>
+            <figure>
+              <figcaption><strong>High</strong> <span>3.389T MACs</span></figcaption>
+              <div><video muted playsinline preload="metadata" aria-label="High"></video></div>
+            </figure>
+            <figure>
+              <figcaption><strong>Medium</strong> <span>2.038T MACs · −39.9%</span></figcaption>
+              <div><video muted playsinline preload="metadata" aria-label="Medium"></video></div>
+            </figure>
+            <figure>
+              <figcaption><strong>Low</strong> <span>1.663T MACs · −50.9%</span></figcaption>
+              <div><video muted playsinline preload="metadata" aria-label="Low"></video></div>
+            </figure>
+          </div>
+          <div class="transport">
+            <button class="play" disabled>播放</button>
+            <input type="range" min="0" max="59" value="0" aria-label="影格進度" disabled>
+            <output>01 / 60</output>
+            <label><input type="checkbox" checked> 循環</label>
+            <button class="zoom" aria-pressed="false">放大 3×</button>
+          </div>
+          <p role="status"></p>
+          <p class="hint">點選任一畫面，同步放大四格的相同位置。網頁版經 H.264 轉碼，細節可能與研究原檔略有差異。</p>
+          <noscript>請啟用 JavaScript 以播放比較影片。</noscript>
+        </div>
+        <div>
+          <a class="project-link" href="#demo">返回 A 版 ↑</a>　<a class="project-link" href="#pair">返回 B 版 ↑</a>
+        </div>
       </section>
 
       <section class="study-section" aria-labelledby="evaluation">
@@ -108,6 +250,11 @@
           <p>在論文的 RGB PSNR 評估中，完整寬度模型相較 x265 veryslow，僅計 P-frame 時的平均 BD-Rate 降低 <strong>48.20%</strong>，計入 I-frame 時降低 <strong>39.43%</strong>。論文也記錄了共享權重與降低補償成本後，相對原始研究基準模型的部分率失真損失。</p>
           <p class="source-note">資料來源為碩士論文《基於單一可伸縮式模型之碼率與解碼複雜度可調深度視訊壓縮》的摘要、表 5.2、表 5.3 與表 5.6。</p>
         </div>
+      </section>
+
+      <section class="study-section" aria-labelledby="challenges">
+        <h2 id="challenges" lang="en">Engineering Challenges</h2>
+        <div><p>不同寬度共用權重時，需要兼顧各模式的重建品質與長序列預測穩定性。每種模式的編碼端本地重建與解碼端必須使用相同的通道寬度，兩端才能產生一致的參考影格，供後續影格預測使用。</p></div>
       </section>
     </article>
   </main>

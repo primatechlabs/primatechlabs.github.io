@@ -59,3 +59,11 @@
 @media (max-width: 35rem) {
   .system-flow { grid-template-columns: minmax(0, 1fr); }
 }
+
+.project-summary .project-summary-headline {
+  color: var(--accent);
+  font-size: clamp(1.5rem, 2.8vw, 2.4rem);
+  font-weight: 750;
+  line-height: 1.35;
+  text-wrap: balance;
+}
