@@ -9,9 +9,6 @@
   document.querySelectorAll('.comparison').forEach(setup);
 
   function setup(demo) {
-    const mode = demo.querySelector('select');
-    let pendingTime = 0;
-    let autoplay = false;
     const find = selector => demo.querySelector(selector);
     const scenes = [...demo.querySelectorAll('.scenes button')];
     const videos = [...demo.querySelectorAll('video')];
@@ -125,8 +122,6 @@
 
     function select(button) {
       pause();
-      pendingTime = 0;
-      autoplay = false;
       finished = false;
       resume = false;
       magnify(false);
@@ -136,34 +131,15 @@
       scenes.forEach(item => item.setAttribute('aria-pressed', item === button));
       const names = files[button.textContent];
       videos.forEach((video, index) => {
-        video.src = '../media/video_compression_demo/web/' + names[mode && index === 1 ? mode.selectedIndex + 1 : index] + '.mp4';
+        video.src = '../media/video_compression_demo/web/' + names[index] + '.mp4';
         video.load();
       });
     }
-    if (mode) mode.onchange = () => {
-      const right = videos[1];
-      const names = files[find('.scenes [aria-pressed=true]').textContent];
-      pendingTime = +seek.value / fps;
-      autoplay = running || autoplay;
-      pause();
-      finished = false;
-      play.disabled = seek.disabled = true;
-      status.textContent = '載入中…';
-      right.setAttribute('aria-label', mode.value);
-      find('.views figure:last-child span').textContent =
-        ['3.389T MACs', '2.038T MACs · −39.9%', '1.663T MACs · −50.9%'][mode.selectedIndex];
-      right.src = '../media/video_compression_demo/web/' + names[mode.selectedIndex + 1] + '.mp4';
-      right.load();
-    };
     videos.forEach(video => {
       video.onloadedmetadata = () => {
         if (videos.every(item => item.readyState >= 1 && !item.error)) {
           play.disabled = seek.disabled = false;
           status.textContent = '';
-          if (pendingTime) position(pendingTime);
-          pendingTime = 0;
-          if (autoplay) start();
-          autoplay = false;
         }
       };
       video.onerror = () => {

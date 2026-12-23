@@ -1,5 +1,4 @@
 .comparison { accent-color: var(--accent); }
-.comparison:not(.quad) { grid-template-columns: minmax(0, 1fr); }
 .comparison p { max-width: none; }
 .comparison button {
   border: 1px solid var(--line);
@@ -49,21 +48,8 @@
 
 .player-panel { display: grid; gap: .85rem; min-width: 0; }
 .summary-panel { align-self: start; }
-.comparison .eyebrow { color: var(--accent); margin-bottom: .5rem; }
 .comparison h2 { margin-bottom: .75rem; }
 .summary-panel h3 { margin-top: 1.4rem; }
 .costs { margin: 0 0 .7rem; font-variant-numeric: tabular-nums; }
 .costs div { display: flex; justify-content: space-between; padding: .5rem 0; border-bottom: 1px solid var(--line); }
 .costs dd { margin: 0; color: var(--accent); font-weight: 650; }
-.summary-panel a { margin-top: .75rem; }
-.comparison select {
-  font: inherit;
-  font-size: 1rem;
-  font-weight: 700;
-  padding: .45rem .6rem;
-  color: var(--accent);
-  background: var(--wash);
-  border: 1px solid var(--line);
-  border-radius: .4rem;
-  cursor: pointer;
-}

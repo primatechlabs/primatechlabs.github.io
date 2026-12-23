@@ -107,9 +107,8 @@
         </div>
       </section>
 
-      <section class="study-section comparison quad" id="demo" aria-labelledby="demo-title">
+      <section class="study-section comparison" id="demo" aria-labelledby="demo-title">
         <div class="summary-panel">
-          <p class="eyebrow">A · 四宮格比較</p>
           <h2 id="demo-title" lang="en">Video Quality Comparison Demo</h2>
           <p>一組 <strong>15.03M</strong> 模型權重，同時支援多碼率與三種解碼運算複雜度。</p>
           <h3>P-frame 運算量</h3>
@@ -119,8 +118,6 @@
             <div><dt>Low</dt><dd>1.663T MACs</dd></div>
           </dl>
           <p class="hint">相較 High，Medium 減少 39.9%，Low 減少 50.9%。</p>
-          <a class="project-link" href="#pair">查看 B 版左右比較 ↓</a>
-          <div><a class="project-link" href="#full-grid">查看 C 版全寬四宮格 ↓</a></div>
         </div>
         <div class="player-panel">
           <div class="scenes" role="group" aria-label="測試場景">
@@ -157,97 +154,26 @@
           <p role="status"></p>
           <p class="hint">點選任一畫面，同步放大四格的相同位置。網頁版經 H.264 轉碼，細節可能與研究原檔略有差異。</p>
           <noscript>請啟用 JavaScript 以播放比較影片。</noscript>
-        </div>
-      </section>
-
-      <section class="study-section comparison" id="pair" aria-labelledby="pair-title">
-        <div>
-          <p class="eyebrow">B · 左右比較</p>
-          <h2 id="pair-title" lang="en">Original vs. Reconstruction</h2>
-          <p>左側固定顯示原始影片。切換右側解碼模式，在同一影格比較動作邊緣與紋理細節。</p>
-        </div>
-        <div class="scenes" role="group" aria-label="測試場景">
-          <button aria-pressed="true">BasketballDrive</button>
-          <button aria-pressed="false">BQMall</button>
-          <button aria-pressed="false">Johnny</button>
-          <button aria-pressed="false">YachtRide</button>
-        </div>
-        <div class="views">
-          <figure>
-            <figcaption><strong>Original</strong> <span>原始畫面</span></figcaption>
-            <div><video muted playsinline preload="metadata" aria-label="Original"></video></div>
-          </figure>
-          <figure>
-            <figcaption><select aria-label="右側解碼模式"><option>High</option><option>Medium</option><option>Low</option></select> <span>3.389T MACs</span></figcaption>
-            <div><video muted playsinline preload="metadata" aria-label="High"></video></div>
-          </figure>
-        </div>
-        <div class="transport">
-          <button class="play" disabled>播放</button>
-          <input type="range" min="0" max="59" value="0" aria-label="影格進度" disabled>
-          <output>01 / 60</output>
-          <label><input type="checkbox" checked> 循環</label>
-          <button class="zoom" aria-pressed="false">放大 3×</button>
-        </div>
-        <p role="status"></p>
-        <p class="hint">點選任一畫面，同步放大左右畫面的相同位置。網頁版經 H.264 轉碼，細節可能與研究原檔略有差異。</p>
-        <noscript>請啟用 JavaScript 以播放比較影片。</noscript>
-        <div>
-          <a class="project-link" href="#demo">返回 A 版 ↑</a>　<a class="project-link" href="#full-grid">查看 C 版全寬四宮格 ↓</a>
-        </div>
-      </section>
-
-      <section class="study-section comparison" id="full-grid" aria-labelledby="full-grid-title">
-        <div>
-          <p class="eyebrow">C · 全寬四宮格比較</p>
-          <h2 id="full-grid-title" lang="en">Video Quality Comparison Demo</h2>
-          <p>三種解碼模式共用一組 <strong>15.03M</strong> 模型權重，同時支援多碼率。各格標示 P-frame 運算量及相較 High 的降幅。</p>
-        </div>
-        <div class="player-panel">
-          <div class="scenes" role="group" aria-label="測試場景">
-            <button aria-pressed="true">BasketballDrive</button>
-            <button aria-pressed="false">BQMall</button>
-            <button aria-pressed="false">Johnny</button>
-            <button aria-pressed="false">YachtRide</button>
-          </div>
-          <div class="views">
-            <figure>
-              <figcaption><strong>Original</strong> <span>原始畫面</span></figcaption>
-              <div><video muted playsinline preload="metadata" aria-label="Original"></video></div>
-            </figure>
-            <figure>
-              <figcaption><strong>High</strong> <span>3.389T MACs</span></figcaption>
-              <div><video muted playsinline preload="metadata" aria-label="High"></video></div>
-            </figure>
-            <figure>
-              <figcaption><strong>Medium</strong> <span>2.038T MACs · −39.9%</span></figcaption>
-              <div><video muted playsinline preload="metadata" aria-label="Medium"></video></div>
-            </figure>
-            <figure>
-              <figcaption><strong>Low</strong> <span>1.663T MACs · −50.9%</span></figcaption>
-              <div><video muted playsinline preload="metadata" aria-label="Low"></video></div>
-            </figure>
-          </div>
-          <div class="transport">
-            <button class="play" disabled>播放</button>
-            <input type="range" min="0" max="59" value="0" aria-label="影格進度" disabled>
-            <output>01 / 60</output>
-            <label><input type="checkbox" checked> 循環</label>
-            <button class="zoom" aria-pressed="false">放大 3×</button>
-          </div>
-          <p role="status"></p>
-          <p class="hint">點選任一畫面，同步放大四格的相同位置。網頁版經 H.264 轉碼，細節可能與研究原檔略有差異。</p>
-          <noscript>請啟用 JavaScript 以播放比較影片。</noscript>
-        </div>
-        <div>
-          <a class="project-link" href="#demo">返回 A 版 ↑</a>　<a class="project-link" href="#pair">返回 B 版 ↑</a>
         </div>
       </section>
 
       <section class="study-section" aria-labelledby="evaluation">
         <h2 id="evaluation" lang="en">Result</h2>
         <div>
-          <p>在論文的 RGB PSNR 評估中，完整寬度模型相較 x265 veryslow，僅計 P-frame 時的平均 BD-Rate 降低 <strong>48.20%</strong>，計入 I-frame 時降低 <strong>39.43%</strong>。論文也記錄了共享權重與降低補償成本後，相對原始研究基準模型的部分率失真損失。</p>
+          <div class="method-list">
+            <p>在論文的 RGB PSNR 評估中，完整寬度模型（High）相較於 x265 veryslow，僅計入 P-frame 時的平均 BD-Rate 降低 <strong>48.20%</strong>。計入 I-frame 後，平均 BD-Rate 仍降低 <strong>39.43%</strong>。</p>
+            <p>同一組 <strong>15.03M</strong> 模型權重可支援多碼率及三種解碼模式。以 High 為基準，Medium 與 Low 的 P-frame 運算量分別降低 <strong>39.9%</strong> 與 <strong>50.9%</strong>。相較於原始研究基準模型，共用權重與降低運動補償成本也帶來部分率失真損失。</p>
+            <div>
+              <h3>8 GB 顯示卡上的解碼實測</h3>
+              <p>在 RTX 2080 SUPER（8 GB）上測試 FourPeople（1280 × 720）時，High 因顯示記憶體不足而無法完成。改用同一組權重的 Medium 或 Low 模式，兩者都能完成測試。</p>
+              <dl class="costs" aria-label="各模式的平均 P-frame 解碼時間">
+                <div><dt>High</dt><dd>OOM（顯示記憶體不足）</dd></div>
+                <div><dt>Medium</dt><dd>451.83 ms／幀</dd></div>
+                <div><dt>Low</dt><dd>420.88 ms／幀</dd></div>
+              </dl>
+              <p class="chart-unit">論文表 5.9。取序列前 12 幀並排除第一幀 I-frame。時間包含神經網路推論與算術解碼。</p>
+            </div>
+          </div>
           <p class="source-note">資料來源為碩士論文《基於單一可伸縮式模型之碼率與解碼複雜度可調深度視訊壓縮》的摘要、表 5.2、表 5.3 與表 5.6。</p>
         </div>
       </section>
